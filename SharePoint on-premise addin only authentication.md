@@ -9,6 +9,18 @@ This type of authentication uses addin only policy and OAuth bearer tokens for a
 
 Read further to see how to obtain all this values. Actually, this authentication option requires the most comprehensive configuration, so be patient :). 
 
+### Example: 
+
+```javascript
+{
+    clientId: 'ded561d0-05dc-48b8-8c64-9b161392b9e8',
+    issuerId: '9e9e46c4-6329-4990-a0b8-13b87b3ba56a',
+    realm: '3bf32a1f-9ea9-4adb-8727-aad194f89785',
+    rsaPrivateKeyPath: './test/integration/spaddin.key',
+    shaThumbprint: 'v4HGgYynTnuL8gZk368JlFw9FeE'
+}
+```
+
 ### Resolving object: 
 ```javascript
 {
@@ -67,5 +79,35 @@ All steps in details:
  - `clientid` - Client Id generated on step 8
  - `realm` - this is your farm id, you can get realm by running `Get-SPFarm | Select Id` or `Get-SPAuthenticationRealm`, value will be the same
  - `issuerid` - issuer id from step 4
- - `rsaPrivateKeyPath` - sha thumbprint from step 13
- - `shaThumbprint` - path to `.key` file created on step 13
+ - `rsaPrivateKeyPath` - path to `.key` file created on step 13
+ - `shaThumbprint` - sha thumbprint from step 13
+
+### Sample using:
+
+```javascript
+var spauth = require('node-sp-auth');
+var request = require('request-promise');
+
+spauth
+  .getAuth('https://sp2013dev/sites/dev/', {
+    clientId: 'ded561d0-05dc-48b8-8c64-9b161392b9e8',
+    issuerId: '9e9e46c4-6329-4990-a0b8-13b87b3ba56a',
+    realm: '3bf32a1f-9ea9-4adb-8727-aad194f89785',
+    rsaPrivateKeyPath: 'spaddin.key',
+    shaThumbprint: 'v4HGgYynTnuL8gZk368JlFw9FeE'
+  })
+  .then(function (data) {
+    var headers = data.headers;
+    headers['Accept'] = 'application/json;odata=verbose';
+
+    request.get({
+      url: 'https://sp2013dev/sites/dev/_api/web',
+      headers: headers,
+      json: true,
+      rejectUnauthorized: false
+    }).then(function (response) {
+      console.log(response.d.Title);
+    });
+  });
+
+```

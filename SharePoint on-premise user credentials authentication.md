@@ -28,7 +28,9 @@ but this configuration might not work for you.
 `workstation` option is used when you outside domain (in case of SharePoint standalone installation without domains, etc, all in one single computer).  
 
 The easiest way to find your current user's domain is to run `echo %USERDOMAIN%` in command line.  
+
 ### Resolving object:
+
 ```javascript
 {
   headers: {
@@ -36,11 +38,36 @@ The easiest way to find your current user's domain is to run `echo %USERDOMAIN%`
     'Authorization': '<ntlm authorization header>'
   },
   options: {
-    strictSSL: false,          /* for ignoring some SSL errors */
-    agent: keepaliveAgent,     /* keep alive agent */
-    rejectUnauthorized: false  /* in order to ignore SSL errors */
+    agent: keepaliveAgent     /* keep alive agent */
 }
 ```  
 
 ### Configuration required:
 No additional configuration required, since you simply supplying user credentials.
+
+### Sample using:
+
+```javascript
+var spauth = require('node-sp-auth');
+var request = require('request-promise');
+
+spauth
+  .getAuth('https://sp2013dev/sites/dev/', {
+    username: 'administrator',
+    password: '[password]',
+    domain: 'sp'
+  })
+  .then(function(data){
+    var headers = data.headers;
+    headers['Accept'] = 'application/json;odata=verbose';
+    var requestOpts = data.options;
+    requestOpts.json = true;
+    requestOpts.headers = headers;
+    requestOpts.url = 'https://sp2013dev/sites/dev/_api/web';
+
+    request.get(requestOpts).then(function(response){
+      console.log(response.d.Title);
+    });
+  });
+
+```

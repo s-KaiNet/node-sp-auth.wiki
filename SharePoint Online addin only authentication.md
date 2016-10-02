@@ -4,6 +4,15 @@ This type of authentication uses addin only policy and OAuth bearer tokens for a
  - `clientId` - required string, client id obtained when registering the addin
  - `clientSecret` - required string, client secret obtained when registering the addin
 
+### Example: 
+
+```javascript
+{
+  clientId: '28bq7e56-8c3a-487d-hbfb-ef1a74539cbe',
+  clientSecret: 's6LZ4VvoeKOS+MyAhklcavsyJBF4XhWo06OgY6czYJ0='
+}
+```
+
 ### Resolving object: 
 
  ```javascript
@@ -47,3 +56,28 @@ Steps:
     </AppPermissionRequests>
     ```  
     You need to do that for every site collection you want to send http queries. 
+
+### Sample using:
+
+```javascript
+var spauth = require('node-sp-auth');
+var request = require('request-promise');
+
+spauth
+  .getAuth('https://[organization].sharepoint.com/sites/dev/', {
+    clientId: '28bd7e56-8c3a-487d-bbfb-ef1a74539cbe',
+    clientSecret: '[your secret]'
+  })
+  .then(function (data) {
+    var headers = data.headers;
+    headers['Accept'] = 'application/json;odata=verbose';
+
+    request.get({
+      url: 'https://[organization].sharepoint.com/sites/dev/_api/web',
+      headers: headers,
+      json: true
+    }).then(function (response) {
+      console.log(response.d.Title);
+    });
+  });
+```
