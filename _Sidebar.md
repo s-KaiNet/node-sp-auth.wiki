@@ -6,3 +6,4 @@
  - SharePoint on-premise (2013, 2016)
    - [User credentials](SharePoint on-premise user credentials authentication)
    - [Addin only permissions](SharePoint on-premise addin only authentication)
+ - [ADFS user credentials](ADFS user credentials authentication)
