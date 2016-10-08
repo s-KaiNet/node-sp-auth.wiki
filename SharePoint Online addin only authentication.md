@@ -3,13 +3,17 @@ This type of authentication uses addin only policy and OAuth bearer tokens for a
 ### Credentials options: 
  - `clientId` - required string, client id obtained when registering the addin
  - `clientSecret` - required string, client secret obtained when registering the addin
+ - `realm` - optional string, your SharePoint Online tenant id. You can leave it empty or fill in, that will add small (really small) performance improvement. The easiest way to find tenant is to open SharePoint Online site collection, click Site Settings -> Site App Permissions. Under this page you wll see at least one app "Microsoft.SharePoint". The tenant id (realm) is highlighted in the image below:
+
+   ![realm](img/realm.png)
 
 ### Example: 
 
 ```javascript
 {
   clientId: '28bq7e56-8c3a-487d-hbfb-ef1a74539cbe',
-  clientSecret: 's6LZ4VvoeKOS+MyAhklcavsyJBF4XhWo06OgY6czYJ0='
+  clientSecret: 's6LZ4VvoeKOS+MyAhklcavsyJBF4XhWo06OgY6czYJ0=',
+  realm: '85e5f09b-4c17-4d80-afea-260bb171c456'
 }
 ```
 
@@ -66,7 +70,8 @@ var request = require('request-promise');
 spauth
   .getAuth('https://[organization].sharepoint.com/sites/dev/', {
     clientId: '28bd7e56-8c3a-487d-bbfb-ef1a74539cbe',
-    clientSecret: '[your secret]'
+    clientSecret: '[your secret]',
+    realm: '85e5f09b-4c17-4d80-afea-260bb171c456'
   })
   .then(function (data) {
     var headers = data.headers;
