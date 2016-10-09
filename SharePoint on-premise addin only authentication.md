@@ -4,7 +4,7 @@ This type of authentication uses addin only policy and OAuth bearer tokens for a
  - `clientId` - required string, client id obtained when registering the addin
  - `issuerId` - required string, issuer id you provided when registering the addin
  - `realm` - required string, actually this is your farm id, you can get realm by running `Get-SPFarm | Select Id` or `Get-SPAuthenticationRealm`, value will be the same
- - `rsaPrivateKeyPath` - required string, path to your private part of `.pfx` certificate you created when registering the addin
+ - `rsaPrivateKeyPath` - required string, path to your private part of the certificate you created when registering the addin. File need to be in `pem` format (read below)
  - `shaThumbprint` - required string, sha thumbprint of the `.pfx` certificate
 
 Read further to see how to obtain all this values. Actually, this authentication option requires the most comprehensive configuration, so be patient :). 
