@@ -16,6 +16,7 @@ ADFS authentication uses adfs's usernamemixed endpoint (version 1.3) which is av
    ![relying party](img/relyingParty.png) 
 
  - `adfsUrl` - required string, url to your adfs server
+ - `adfsCookie` - optional string, adfs cookie name. In most cases you can skip this parameter and default "`FedAuth`" will be used. But some organizations use custom cookie names for their ADFS configuration. In that case you can specify this custom cookie name, i.e. `adfsCookie: 'FedAuth01'`
 
 ### Example: 
 
