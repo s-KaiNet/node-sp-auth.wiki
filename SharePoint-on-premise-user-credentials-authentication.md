@@ -39,6 +39,7 @@ The easiest way to find your current user's domain is to run `echo %USERDOMAIN%`
   },
   options: {
     agent: keepaliveAgent     /* keep alive agent */
+  }
 }
 ```  
 
