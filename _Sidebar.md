@@ -8,3 +8,4 @@
    - [Addin only permissions](SharePoint-on-premise-addin-only-authentication)
    - [FBA](SharePoint-on-premise-FBA-authentication)
  - [ADFS user credentials](ADFS-user-credentials-authentication)
+ - [On demand authentication](On-demand-authentication)
