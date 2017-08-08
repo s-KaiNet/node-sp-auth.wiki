@@ -49,8 +49,8 @@ No additional configuration required, since you simply supplying user credential
 ### Sample using:
 
 ```javascript
-var spauth = require('node-sp-auth');
-var request = require('request-promise');
+import * as spauth from 'node-sp-auth';
+import * as request from 'request-promise';
 
 spauth
   .getAuth('https://sp2013dev/sites/dev/', {
@@ -58,15 +58,15 @@ spauth
     password: '[password]',
     domain: 'sp'
   })
-  .then(function(data){
-    var headers = data.headers;
+  .then(data =>{
+    let headers = data.headers;
     headers['Accept'] = 'application/json;odata=verbose';
-    var requestOpts = data.options;
+    let requestOpts = data.options;
     requestOpts.json = true;
     requestOpts.headers = headers;
     requestOpts.url = 'https://sp2013dev/sites/dev/_api/web';
 
-    request.get(requestOpts).then(function(response){
+    request.get(requestOpts).then(response => {
       console.log(response.d.Title);
     });
   });

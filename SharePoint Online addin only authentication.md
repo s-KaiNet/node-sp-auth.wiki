@@ -64,8 +64,8 @@ Steps:
 ### Sample using:
 
 ```javascript
-var spauth = require('node-sp-auth');
-var request = require('request-promise');
+import * as spauth from 'node-sp-auth';
+import * as request from 'request-promise';
 
 spauth
   .getAuth('https://[organization].sharepoint.com/sites/dev/', {
@@ -73,7 +73,7 @@ spauth
     clientSecret: '[your secret]',
     realm: '85e5f09b-4c17-4d80-afea-260bb171c456'
   })
-  .then(function (data) {
+  .then(data => {
     var headers = data.headers;
     headers['Accept'] = 'application/json;odata=verbose';
 
@@ -81,7 +81,7 @@ spauth
       url: 'https://[organization].sharepoint.com/sites/dev/_api/web',
       headers: headers,
       json: true
-    }).then(function (response) {
+    }).then(response => {
       console.log(response.d.Title);
     });
   });

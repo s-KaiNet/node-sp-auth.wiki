@@ -36,15 +36,15 @@ npm install electron -g
 
 ### Sample using:
 ```javascript
-var spauth = require('node-sp-auth');
-var request = require('request-promise');
+import * as spauth from 'node-sp-auth';
+import * as request from 'request-promise';
 
 spauth
   .getAuth('https://sp2013dev/sites/dev/', {
     ondemand: true
   })
-  .then(function (data) {
-    var headers = data.headers;
+  .then(data => {
+    let headers = data.headers;
     headers['Accept'] = 'application/json;odata=verbose';
 
     request.get({
@@ -52,7 +52,7 @@ spauth
       headers: headers,
       json: true,
       rejectUnauthorized: false
-    }).then(function (response) {
+    }).then(response => {
       console.log(response.d.Title);
     });
   });

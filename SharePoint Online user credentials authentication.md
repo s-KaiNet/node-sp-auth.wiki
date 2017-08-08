@@ -28,15 +28,15 @@ No additional configuration required, since you simply supplying user credential
 ### Sample using:
 
 ```javascript
-var spauth = require('node-sp-auth');
-var request = require('request-promise');
+import * as spauth from 'node-sp-auth';
+import * as request from 'request-promise';
 
 spauth
   .getAuth('https://[organization].sharepoint.com/sites/dev/', {
     username: '[user]@[organization].onmicrosoft.com',
     password: '[password]'
   })
-  .then(function (data) {
+  .then(data => {
     var headers = data.headers;
     headers['Accept'] = 'application/json;odata=verbose';
 
@@ -44,7 +44,7 @@ spauth
       url: 'https://[organization].sharepoint.com/sites/dev/_api/web',
       headers: headers,
       json: true
-    }).then(function (response) {
+    }).then(response => {
       console.log(response.d.Title);
     });
   });

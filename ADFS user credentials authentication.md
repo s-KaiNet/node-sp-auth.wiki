@@ -56,8 +56,8 @@ Also make sure that on your SharePoint web application root site collection is c
 ### Sample using:
 
 ```javascript
-var spauth = require('node-sp-auth');
-var request = require('request-promise');
+import * as spauth from 'node-sp-auth';
+import * as request from 'request-promise';
 
 spauth
   .getAuth('https://sp2013dev/sites/dev', {
@@ -66,15 +66,15 @@ spauth
     relyingParty: 'urn:sharepoint:portal',
     adfsUrl: 'https://adfs3'
   })
-  .then(function (data) {
-    var headers = data.headers;
+  .then(data => {
+    let headers = data.headers;
     headers['Accept'] = 'application/json;odata=verbose';
 
     request.get({
       url: 'https://sp2013dev/sites/dev/_api/web',
       headers: headers,
       json: true
-    }).then(function (response) {
+    }).then(response => {
       console.log(response.d.Title);
     });
   });

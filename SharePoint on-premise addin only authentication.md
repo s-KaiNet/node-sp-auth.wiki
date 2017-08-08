@@ -85,8 +85,8 @@ All steps in details:
 ### Sample using:
 
 ```javascript
-var spauth = require('node-sp-auth');
-var request = require('request-promise');
+import * as spauth from 'node-sp-auth';
+import * as request from 'request-promise';
 
 spauth
   .getAuth('https://sp2013dev/sites/dev/', {
@@ -96,8 +96,8 @@ spauth
     rsaPrivateKeyPath: 'spaddin.key',
     shaThumbprint: 'v4HGgYynTnuL8gZk368JlFw9FeE'
   })
-  .then(function (data) {
-    var headers = data.headers;
+  .then(data => {
+    let headers = data.headers;
     headers['Accept'] = 'application/json;odata=verbose';
 
     request.get({
