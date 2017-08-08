@@ -3,7 +3,7 @@ Form-based authentication for SharePoint on-premises.
 ### Credentials options:
  - `username` - required string, fba username
  - `password` - required string, fba user password
- - `fba` - should be always equals to `true` for FBA authentiaction. Explicit indication, that FBA flow should be used
+ - `fba` - should be always equals to `true` for FBA authentication. Explicit indication, that FBA flow should be used
 
 ### Example: 
 
