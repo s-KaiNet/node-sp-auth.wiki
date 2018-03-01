@@ -5,6 +5,7 @@ On demand authentication using interactive browser session.
 - `electron` - optional string, path to your electron executable. If empty, global electron will be used, i.e. `electron`. Read `Configuration required` section below for details
  - `force` - optional boolean, default `false`, when `true` forces electron to show a site with credentials dialog
  - `persist` - optional boolean, default `true`, when `true`, saves authentication data on the disk in a user folder in an encrypted manner
+ - `ttl` - optional number, explicit cookie expiration time in minutes
 
  ### Example: 
 
