@@ -14,7 +14,8 @@ On demand authentication using interactive browser session.
     ondemand: true,
     electron: require('electron'),
     force: false,
-    persist: true
+    persist: true,
+    ttl: 60
 }
 ```
 ### Resolving object: 
