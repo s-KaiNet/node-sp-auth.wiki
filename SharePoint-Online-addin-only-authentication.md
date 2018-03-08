@@ -53,7 +53,7 @@ Steps:
 
 7. Now you can use client id and client secret to send authenticated http requests across your SharePoint tenant. 
 
-8. If you don't have tenant administrator rights, you can register the app on regular site collection by using url `https://contoso.sharepoint.com/sites/dev/_layouts/15/appregnew.aspx`. In this case you are not able to use tenant scoped permissions and can only apply site collection permissions: 
+8. If you don't have tenant administrator rights, you can register the app on regular site collection by using url `https://contoso.sharepoint.com/sites/dev/_layouts/15/appinv.aspx`. In this case you are not able to use tenant scoped permissions and can only apply site collection permissions: 
     ```xml
     <AppPermissionRequests AllowAppOnlyPolicy="true">
       <AppPermissionRequest Scope="http://sharepoint/content/sitecollection" Right="FullControl" />
