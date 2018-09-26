@@ -3,6 +3,7 @@ This authentication option uses Microsoft Online Security Token Service `https:/
 ### Credential options:
  - `username` - required string, username for SharePoint Online, for example [your user]@[your company].onmicrosoft.com
  - `password` - required string, password  
+ - `online` - optional boolean. You can explicitly specify, that your credentials are for SharePoint Online. It solves some issues with custom domains in SharePoint Onlines. See [this issue](https://github.com/s-KaiNet/node-sp-auth/issues/56) for additional info.
 
 ### Example: 
 
