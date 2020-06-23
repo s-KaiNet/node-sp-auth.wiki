@@ -51,6 +51,8 @@ Steps:
 
     ![app trust it](img/online_addinonly_trust.png)
 
+  > if trust-it button is not enabled and you get a red label saying tenant admin needs to trust the app, go back and try again in a few minutes.
+
 7. Now you can use client id and client secret to send authenticated http requests across your SharePoint tenant. 
 
 8. If you don't have tenant administrator rights, you can register the app on regular site collection by using url `https://contoso.sharepoint.com/sites/dev/_layouts/15/appinv.aspx`. In this case you are not able to use tenant scoped permissions and can only apply site collection permissions: 
